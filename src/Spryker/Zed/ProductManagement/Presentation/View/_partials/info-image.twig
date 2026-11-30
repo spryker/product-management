@@ -1,11 +1,15 @@
 {% embed '@Gui/Partials/widget.twig' with { widget_title: 'Image Sets' } %}
     {% block widget_content %}
+        {% set namedImageSetCollection = imageSetCollection
+            |map(imageSets => imageSets|filter(imageSet => imageSet.name))
+            |filter(imageSets => imageSets is not empty) %}
 
-        {% for localeName,imageSets in imageSetCollection %}
-            {% for imageSet in imageSets %}
-                {% if imageSet.name %}
+        {% if namedImageSetCollection is empty %}
+            <p class="mb-0">{{ 'No image sets found.' | trans }}</p>
+        {% else %}
+            {% for localeName, imageSets in namedImageSetCollection %}
+                {% for imageSet in imageSets %}
                     {% embed '@Gui/Partials/localized-ibox.twig' with {'collapsed': (not loop.parent.loop.first)} %}
-
                         {% block title %}
                             {% if localeName == 'default' %}
                                 {{ 'Default' | trans }}
@@ -29,11 +33,9 @@
                                 } only %}
                             </div>
                         {% endblock %}
-
                     {% endembed %}
-                {% endif %}
+                {% endfor %}
             {% endfor %}
-        {% endfor %}
-
+        {% endif %}
     {% endblock %}
 {% endembed %}

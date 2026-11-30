@@ -1,31 +1,35 @@
 {% set hasMetaAttributes = metaAttributes is defined and metaAttributes is not empty %}
+{% set hasAttributes = productAttributes|filter(attributes => attributes is not empty)|length > 0 %}
 
 {% embed '@Gui/Partials/widget.twig' with { widget_title: 'Attributes' } %}
     {% block widget_content %}
+        {% if not hasAttributes %}
+            <p class="mb-0">{{ 'No attributes found.' | trans }}</p>
+        {% else %}
+            {% for localeName,attributes in productAttributes %}
+                {% embed '@Gui/Partials/localized-ibox.twig' with {'collapsed': (not loop.first)} %}
+                    {% block title %}
+                        {% if localeName == 'default' %}
+                            {{ 'Default' | trans }}
+                        {% else %}
+                            {{ parent() }}
+                        {% endif %}
+                    {% endblock %}
 
-        {% for localeName,attributes in productAttributes %}
-            {% embed '@Gui/Partials/localized-ibox.twig' with {'collapsed': (not loop.first)} %}
-                {% block title %}
-                    {% if localeName == 'default' %}
-                        {{ 'Default' | trans }}
-                    {% else %}
-                        {{ parent() }}
-                    {% endif %}
-                {% endblock %}
+                    {% block content %}
+                        {% set attributeRowsTemplates = hasMetaAttributes
+                            ? ['@ProductExperienceManagement/ProductManagement/_partials/info-attribute-rows.twig', '@ProductManagement/View/_partials/info-attribute-rows.twig']
+                            : ['@ProductManagement/View/_partials/info-attribute-rows.twig'] %}
 
-                {% block content %}
-                    {% set attributeRowsTemplates = hasMetaAttributes
-                        ? ['@ProductExperienceManagement/ProductManagement/_partials/info-attribute-rows.twig', '@ProductManagement/View/_partials/info-attribute-rows.twig']
-                        : ['@ProductManagement/View/_partials/info-attribute-rows.twig'] %}
+                        {% include attributeRowsTemplates with {
+                            attributes: attributes,
+                            metaAttributes: hasMetaAttributes ? metaAttributes : [],
+                        } %}
 
-                    {% include attributeRowsTemplates with {
-                        attributes: attributes,
-                        metaAttributes: hasMetaAttributes ? metaAttributes : [],
-                    } %}
-
-                {% endblock %}
-            {% endembed %}
-        {% endfor %}
+                    {% endblock %}
+                {% endembed %}
+            {% endfor %}
+        {% endif %}
 
     {% endblock %}
 {% endembed %}

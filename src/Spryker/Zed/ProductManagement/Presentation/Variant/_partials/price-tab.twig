@@ -28,25 +28,30 @@
         {% if inputCollection.quantity.vars.errors|length %}
             {% set form_group_errors_css = 'has-error' %}
         {% endif %}
-
+        
         {{ form_row(inputCollection.id_stock_product) }}
         {{ form_row(inputCollection.fk_stock) }}
 
-        {{ form_row(inputCollection.type) }}
-        {{ form_row(inputCollection.quantity) }}
-        {{ form_row(inputCollection.is_never_out_of_stock) }}
-
-        <div class="form-group">
-            {{ 'Available in stores' | trans }}:
-            {% if inputCollection.vars.available_in_stores is defined %}
-                {% for store in inputCollection.vars.available_in_stores %}
-                    <span class="badge"><strong>{{ store }}</strong></span>
-                {% endfor %}
-            {% else %}
-                {{ 'n/a' | trans }}
-            {% endif %}
+        <div class="row">
+            {{ form_row(inputCollection.type, { 'row_attr': { 'class': 'col-md-9' } }) }}
+            {{ form_row(inputCollection.quantity, { 'row_attr': { 'class': 'col-md-3' } }) }}
         </div>
 
+        <div class="row align-items-center">
+            {{ form_row(inputCollection.is_never_out_of_stock, { 'row_attr': { 'class': 'col mb-0' } }) }}
+            <div class="form-group mb-0 col-md-auto">
+                {{ 'Available in stores' | trans }}:
+                {% if inputCollection.vars.available_in_stores is defined %}
+                    {% for store in inputCollection.vars.available_in_stores %}
+                        <span class="badge"><strong>{{ store }}</strong></span>
+                    {% endfor %}
+                {% else %}
+                    {{ 'n/a' | trans }}
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="hr-line-dashed"></div>
     {% endfor %}
 
 {% endif %}

@@ -1,9 +1,18 @@
 {% embed '@Gui/Partials/widget.twig' with { widget_title: 'SEO (Meta Information)' } %}
     {% block widget_content %}
+        {% set localeNames = localeCollection|map(localeTransfer => localeTransfer.localeName) %}
+        {% set hasSeoData = currentProduct.localized_attributes
+        |filter(localizedData => localizedData.locale.locale_name in localeNames
+            and (localizedData.meta_title is not empty
+                or localizedData.meta_description is not empty
+                or localizedData.meta_keywords is not empty))
+        |length > 0 %}
 
-        {% for localeTransfer in localeCollection %}
-            {% for localizedData in currentProduct.localized_attributes %}
-                {% if (localizedData.locale.locale_name == localeTransfer.localeName ) %}
+        {% if not hasSeoData %}
+            <p class="mb-0">{{ 'No SEO data found.' | trans }}</p>
+        {% else %}
+            {% for localeTransfer in localeCollection %}
+                {% for localizedData in currentProduct.localized_attributes|filter(localizedData => localizedData.locale.locale_name == localeTransfer.localeName) %}
                     {% embed '@Gui/Partials/localized-ibox.twig' with {'collapsed': (not loop.parent.loop.first), 'localeName': localeTransfer.localeName} %}
                         {% block content %}
                             <div class="row">
@@ -13,22 +22,18 @@
                             <div class="hr-line-dashed"></div>
                             <div class="row">
                                 <div class="col-2"><b>{{ 'Description' | trans }}</b></div>
-                                <div class="col-10">
-                                    {{ localizedData.meta_description }}
-                                </div>
+                                <div class="col-10">{{ localizedData.meta_description }}</div>
                             </div>
                             <div class="hr-line-dashed"></div>
                             <div class="row">
                                 <div class="col-2"><b>{{ 'Keywords' | trans }}</b></div>
-                                <div class="col-10">
-                                    {{ localizedData.meta_keywords }}
-                                </div>
+                                <div class="col-10">{{ localizedData.meta_keywords }}</div>
                             </div>
                         {% endblock %}
                     {% endembed %}
-                {% endif %}
+                {% endfor %}
             {% endfor %}
-        {% endfor %}
+        {% endif %}
 
     {% endblock %}
 {% endembed %}
