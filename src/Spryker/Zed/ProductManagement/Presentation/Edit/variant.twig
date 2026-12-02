@@ -10,6 +10,8 @@
     {% set widget_title = ('Edit Product Concrete' | trans) ~ ': ' ~ currentProduct.sku %}
 {% endif %}
 
+{% block section_title %}{{ widget_title }}{% endblock %}
+
 {% if submit_title is not defined %}
     {% set submit_title = 'Save' | trans %}
 {% endif %}
