@@ -521,6 +521,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagement\Communication\Plugin\ProductAbstractViewPluginInterface>
      */
     protected function getProductAbstractViewPlugins()
@@ -543,6 +545,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @throws \Spryker\Zed\ProductManagement\Exception\MissingStoreRelationFormTypePluginException
      *
      * @return \Spryker\Zed\Kernel\Communication\Form\FormTypeInterface
@@ -601,6 +605,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductAbstractFormExpanderPluginInterface>
      */
     protected function getProductAbstractFormExpanderPlugins(): array
@@ -618,6 +624,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductConcreteFormExpanderPluginInterface>
      */
     protected function getProductConcreteFormExpanderPlugins(): array
@@ -635,6 +643,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductConcreteEditFormExpanderPluginInterface>
      */
     protected function getProductConcreteEditFormExpanderPlugins(): array
@@ -652,6 +662,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductConcreteFormEditDataProviderExpanderPluginInterface>
      */
     protected function getProductConcreteFormEditDataProviderExpanderPlugins(): array
@@ -669,6 +681,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductConcreteFormEditDataProviderExpanderPluginInterface>
      */
     protected function getProductFormTransferMapperExpanderPlugins(): array
@@ -686,6 +700,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductConcreteFormEditTabsExpanderPluginInterface>
      */
     protected function getProductConcreteFormEditTabsExpanderPlugins(): array
@@ -703,6 +719,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductAbstractFormEditTabsExpanderPluginInterface>
      */
     protected function getProductAbstractFormEditTabsExpanderPlugins(): array
@@ -720,6 +738,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductAbstractEditViewExpanderPluginInterface>
      */
     protected function getProductAbstractEditViewExpanderPlugins(): array
@@ -737,6 +757,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductConcreteEditViewExpanderPluginInterface>
      */
     protected function getProductConcreteEditViewExpanderPlugins(): array
@@ -754,6 +776,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductAbstractListActionViewDataExpanderPluginInterface>
      */
     protected function getProductAbstractListActionViewDataExpanderPlugins(): array
@@ -771,6 +795,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductAbstractViewActionViewDataExpanderPluginInterface>
      */
     protected function getProductAbstractViewActionViewDataExpanderPlugins(): array
@@ -788,6 +814,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductTableQueryCriteriaExpanderPluginInterface>
      */
     protected function getProductTableQueryCriteriaExpanderPluginInterfaces(): array
@@ -812,6 +840,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @deprecated Use {@link \Spryker\Zed\ProductManagement\ProductManagementDependencyProvider::getProductTableDataBulkExpanderPlugins()} instead.
      *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductTableDataExpanderPluginInterface>
@@ -831,6 +861,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductTableConfigurationExpanderPluginInterface>
      */
     protected function getProductTableConfigurationExpanderPlugins(): array
@@ -848,6 +880,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductTableDataBulkExpanderPluginInterface>
      */
     protected function getProductTableDataBulkExpanderPlugins(): array
@@ -865,6 +899,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductTableActionExpanderPluginInterface>
      */
     protected function getProductTableActionExpanderPlugins(): array
@@ -893,6 +929,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductVariantTableActionExpanderPluginInterface>
      */
     protected function getProductVariantTableActionExpanderPlugins(): array
@@ -910,6 +948,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductAbstractTransferMapperPluginInterface>
      */
     protected function getProductAbstractTransferMapperPlugins(): array
@@ -927,6 +967,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductAbstractFormDataProviderExpanderPluginInterface>
      */
     protected function getProductAbstractFormDataProviderExpanderPlugins(): array
@@ -944,6 +986,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductAbstractFormOptionsExpanderPluginInterface>
      */
     protected function getProductAbstractFormOptionsExpanderPlugins(): array
@@ -961,6 +1005,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductAbstractFormOptionsResolverExpanderPluginInterface>
      */
     protected function getProductAbstractFormOptionsResolverExpanderPlugins(): array
@@ -987,6 +1033,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductAbstractReadinessProviderPluginInterface>
      */
     protected function getProductAbstractReadinessProviderPlugins(): array
@@ -1004,6 +1052,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductConcreteReadinessProviderPluginInterface>
      */
     protected function getProductConcreteReadinessProviderPlugins(): array
@@ -1024,6 +1074,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @deprecated Use getProductAbstractFormTabContentProviderWithPriorityPlugins() instead.
      *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductAbstractFormTabContentProviderPluginInterface>
@@ -1043,6 +1095,8 @@ class ProductManagementDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\ProductManagementExtension\Dependency\Plugin\ProductAbstractFormTabContentProviderWithPriorityPluginInterface>
      */
     protected function getProductAbstractFormTabContentProviderWithPriorityPlugins(): array
