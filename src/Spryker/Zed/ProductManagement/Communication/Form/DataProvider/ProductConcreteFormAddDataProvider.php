@@ -7,7 +7,6 @@
 
 namespace Spryker\Zed\ProductManagement\Communication\Form\DataProvider;
 
-use Everon\Component\Collection\Collection;
 use Generated\Shared\Transfer\LocaleTransfer;
 use Generated\Shared\Transfer\ProductAbstractTransfer;
 use Spryker\Shared\ProductManagement\ProductManagementConstants;
@@ -111,7 +110,7 @@ class ProductConcreteFormAddDataProvider
     protected $productAttributeFacade;
 
     /**
-     * @var \Everon\Component\Collection\CollectionInterface<\Generated\Shared\Transfer\ProductManagementAttributeTransfer>
+     * @var array<string, \Generated\Shared\Transfer\ProductManagementAttributeTransfer>
      */
     protected $attributeTransferCollection;
 
@@ -351,11 +350,11 @@ class ProductConcreteFormAddDataProvider
      */
     protected function getLocalizedAttributeMetadataKey($keyToLocalize)
     {
-        if (!$this->attributeTransferCollection->has($keyToLocalize)) {
+        if (!array_key_exists($keyToLocalize, $this->attributeTransferCollection)) {
             return $keyToLocalize;
         }
 
-        return $this->attributeTransferCollection->get($keyToLocalize)->getKey();
+        return $this->attributeTransferCollection[$keyToLocalize]->getKeyOrFail();
     }
 
     protected function getAttributeTransferCollectionValues(): array
@@ -383,7 +382,7 @@ class ProductConcreteFormAddDataProvider
     protected function getproductAttributeKeysValues(array $values, array $productAttributeKeys, array $productAttributeValues): array
     {
         foreach ($productAttributeKeys as $type) {
-            $isDefined = $this->attributeTransferCollection->has($type);
+            $isDefined = array_key_exists($type, $this->attributeTransferCollection);
 
             if ($isDefined) {
                 continue;
@@ -414,12 +413,15 @@ class ProductConcreteFormAddDataProvider
         return $values;
     }
 
-    protected function getAttributeTransferCollection(): Collection
+    /**
+     * @return array<string, \Generated\Shared\Transfer\ProductManagementAttributeTransfer>
+     */
+    protected function getAttributeTransferCollection(): array
     {
         if ($this->productAttributeReader === null) {
-            return new Collection([]);
+            return [];
         }
 
-        return new Collection($this->productAttributeReader->getProductSuperAttributesIndexedByAttributeKey());
+        return $this->productAttributeReader->getProductSuperAttributesIndexedByAttributeKey();
     }
 }

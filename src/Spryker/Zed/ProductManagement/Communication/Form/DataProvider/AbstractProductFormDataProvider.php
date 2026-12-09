@@ -8,7 +8,6 @@
 namespace Spryker\Zed\ProductManagement\Communication\Form\DataProvider;
 
 use ArrayObject;
-use Everon\Component\Collection\Collection;
 use Generated\Shared\Transfer\CurrencyTransfer;
 use Generated\Shared\Transfer\LocaleTransfer;
 use Generated\Shared\Transfer\MoneyValueTransfer;
@@ -159,7 +158,7 @@ class AbstractProductFormDataProvider
     protected $priceProductFacade;
 
     /**
-     * @var \Everon\Component\Collection\CollectionInterface<\Generated\Shared\Transfer\ProductManagementAttributeTransfer>
+     * @var array<string, \Generated\Shared\Transfer\ProductManagementAttributeTransfer>
      */
     protected $attributeTransferCollection;
 
@@ -646,7 +645,7 @@ class AbstractProductFormDataProvider
         $productAttributeKeys ??= $this->getCombinedAbstractAttributeKeys($productAbstractTransfer, $localeTransfer);
 
         foreach ($productAttributeKeys as $type) {
-            $isDefined = $this->attributeTransferCollection->has($type);
+            $isDefined = array_key_exists($type, $this->attributeTransferCollection);
             if ($isDefined) {
                 continue;
             }
@@ -744,7 +743,7 @@ class AbstractProductFormDataProvider
 
         $values = [];
         foreach ($productAttributeKeys as $type) {
-            $isDefined = $this->attributeTransferCollection->has($type);
+            $isDefined = array_key_exists($type, $this->attributeTransferCollection);
 
             $isProductSpecificAttribute = true;
             $id = null;
@@ -756,7 +755,7 @@ class AbstractProductFormDataProvider
             if ($isDefined) {
                 $isProductSpecificAttribute = false;
                 /** @var \Generated\Shared\Transfer\ProductManagementAttributeTransfer $attributeTransfer */
-                $attributeTransfer = $this->attributeTransferCollection->get($type);
+                $attributeTransfer = $this->attributeTransferCollection[$type];
                 $id = $attributeTransfer->getIdProductManagementAttribute();
                 $inputType = $attributeTransfer->getInputType();
                 $allowInput = $attributeTransfer->getAllowInput();
@@ -849,7 +848,7 @@ class AbstractProductFormDataProvider
         foreach ($productAttributes as $key => $value) {
             $id = null;
             /** @var \Generated\Shared\Transfer\ProductManagementAttributeTransfer|null $attributeTransfer */
-            $attributeTransfer = $this->attributeTransferCollection->get($key);
+            $attributeTransfer = $this->attributeTransferCollection[$key] ?? null;
             if ($attributeTransfer) {
                 $id = $attributeTransfer->getIdProductManagementAttribute();
             }
@@ -873,14 +872,11 @@ class AbstractProductFormDataProvider
      */
     protected function getLocalizedAttributeMetadataKey($keyToLocalize)
     {
-        if (!$this->attributeTransferCollection->has($keyToLocalize)) {
+        if (!array_key_exists($keyToLocalize, $this->attributeTransferCollection)) {
             return $keyToLocalize;
         }
 
-        /** @var \Generated\Shared\Transfer\ProductManagementAttributeTransfer|null $attributeTransfer */
-        $attributeTransfer = $this->attributeTransferCollection->get($keyToLocalize);
-
-        return $attributeTransfer->getKey();
+        return $this->attributeTransferCollection[$keyToLocalize]->getKeyOrFail();
     }
 
     /**
@@ -954,12 +950,15 @@ class AbstractProductFormDataProvider
         return new ArrayObject($priceProducts);
     }
 
-    protected function getAttributeTransferCollection(): Collection
+    /**
+     * @return array<string, \Generated\Shared\Transfer\ProductManagementAttributeTransfer>
+     */
+    protected function getAttributeTransferCollection(): array
     {
         if ($this->productAttributeReader === null) {
-            return new Collection([]);
+            return [];
         }
 
-        return new Collection($this->productAttributeReader->getProductSuperAttributesIndexedByAttributeKey());
+        return $this->productAttributeReader->getProductSuperAttributesIndexedByAttributeKey();
     }
 }

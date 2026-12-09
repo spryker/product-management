@@ -211,7 +211,7 @@ class ProductFormEditDataProvider extends AbstractProductFormDataProvider
             foreach ($attributes as $key => $value) {
                 $id = null;
                 /** @var \Generated\Shared\Transfer\ProductManagementAttributeTransfer|null $attributeTransfer */
-                $attributeTransfer = $this->attributeTransferCollection->get($key);
+                $attributeTransfer = $this->attributeTransferCollection[$key] ?? null;
                 if ($attributeTransfer) {
                     $id = $attributeTransfer->getIdProductManagementAttribute();
                 }
@@ -228,7 +228,7 @@ class ProductFormEditDataProvider extends AbstractProductFormDataProvider
         foreach ($attributes as $key => $value) {
             $id = null;
             /** @var \Generated\Shared\Transfer\ProductManagementAttributeTransfer|null $attributeTransfer */
-            $attributeTransfer = $this->attributeTransferCollection->get($key);
+            $attributeTransfer = $this->attributeTransferCollection[$key] ?? null;
             if ($attributeTransfer) {
                 $id = $attributeTransfer->getIdProductManagementAttribute();
             }

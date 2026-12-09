@@ -7,7 +7,6 @@
 
 namespace Spryker\Zed\ProductManagement\Communication\Form\Product;
 
-use Everon\Component\Collection\Collection;
 use Generated\Shared\Transfer\LocaleTransfer;
 use Spryker\Zed\Gui\Communication\Form\Type\Select2ComboBoxType;
 use Spryker\Zed\ProductManagement\Business\Attribute\AttributeInputManager;
@@ -33,11 +32,11 @@ class AttributeSuperForm extends AttributeAbstractForm
     {
         $name = $builder->getName();
         $attributes = $options[static::OPTION_ATTRIBUTE];
-        $attributeData = new Collection($attributes[$name]);
+        $attributeData = $attributes[$name];
 
         $inputManager = new AttributeInputManager();
-        $isDisabled = $attributeData->get(AbstractProductFormDataProvider::FORM_FIELD_NAME_DISABLED);
-        $value = $attributeData->get(AbstractProductFormDataProvider::FORM_FIELD_VALUE);
+        $isDisabled = $attributeData[AbstractProductFormDataProvider::FORM_FIELD_NAME_DISABLED] ?? null;
+        $value = $attributeData[AbstractProductFormDataProvider::FORM_FIELD_VALUE] ?? null;
         $config = $this->getValueFieldConfig($name, $attributes);
 
         $config['attr']['data-value'] = null;
@@ -50,7 +49,7 @@ class AttributeSuperForm extends AttributeAbstractForm
 
         $existingValue = $this->getQueryContainer()
             ->queryFindAttributeByValueOrTranslation(
-                $attributeData->get(AbstractProductFormDataProvider::FORM_FIELD_ID),
+                $attributeData[AbstractProductFormDataProvider::FORM_FIELD_ID] ?? null,
                 $idLocale,
                 $value,
             )->findOne();

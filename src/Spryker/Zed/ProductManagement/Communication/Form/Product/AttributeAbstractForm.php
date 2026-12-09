@@ -7,7 +7,6 @@
 
 namespace Spryker\Zed\ProductManagement\Communication\Form\Product;
 
-use Everon\Component\Collection\Collection;
 use Generated\Shared\Transfer\LocaleTransfer;
 use Spryker\Zed\Gui\Communication\Form\Type\Select2ComboBoxType;
 use Spryker\Zed\ProductManagement\Business\Attribute\AttributeInputManager;
@@ -193,14 +192,14 @@ class AttributeAbstractForm extends AbstractSubForm
     {
         $name = $builder->getName();
         $attributes = $options[static::OPTION_ATTRIBUTE];
-        $attributeData = new Collection($attributes[$name]);
+        $attributeData = $attributes[$name];
 
         $inputManager = new AttributeInputManager();
-        $inputType = $attributeData->get(AbstractProductFormDataProvider::FORM_FIELD_INPUT_TYPE);
-        $allowInput = $attributeData->get(AbstractProductFormDataProvider::FORM_FIELD_ALLOW_INPUT);
-        $isDisabled = $attributeData->get(AbstractProductFormDataProvider::FORM_FIELD_NAME_DISABLED);
-        $isProductSpecific = $attributeData->get(AbstractProductFormDataProvider::FORM_FIELD_PRODUCT_SPECIFIC);
-        $value = $attributeData->get(AbstractProductFormDataProvider::FORM_FIELD_VALUE);
+        $inputType = $attributeData[AbstractProductFormDataProvider::FORM_FIELD_INPUT_TYPE] ?? null;
+        $allowInput = $attributeData[AbstractProductFormDataProvider::FORM_FIELD_ALLOW_INPUT] ?? null;
+        $isDisabled = $attributeData[AbstractProductFormDataProvider::FORM_FIELD_NAME_DISABLED] ?? null;
+        $isProductSpecific = $attributeData[AbstractProductFormDataProvider::FORM_FIELD_PRODUCT_SPECIFIC] ?? null;
+        $value = $attributeData[AbstractProductFormDataProvider::FORM_FIELD_VALUE] ?? null;
         $input = $inputManager->getSymfonyInputType($inputType, $value);
         $config = $this->getValueFieldConfig($name, $attributes);
 
@@ -224,7 +223,7 @@ class AttributeAbstractForm extends AbstractSubForm
 
                 $existingValue = $this->getQueryContainer()
                     ->queryFindAttributeByValueOrTranslation(
-                        $attributeData->get(AbstractProductFormDataProvider::FORM_FIELD_ID),
+                        $attributeData[AbstractProductFormDataProvider::FORM_FIELD_ID] ?? null,
                         $idLocale,
                         $value,
                     )->findOne();
