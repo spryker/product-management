@@ -11,8 +11,10 @@ use Generated\Shared\Transfer\LocaleTransfer;
 use Orm\Zed\Product\Persistence\Map\SpyProductLocalizedAttributesTableMap;
 use Orm\Zed\Product\Persistence\Map\SpyProductTableMap;
 use Orm\Zed\Product\Persistence\SpyProduct;
+use Orm\Zed\ProductBundle\Persistence\Map\SpyProductBundleTableMap;
 use Orm\Zed\Stock\Persistence\Map\SpyStockProductTableMap;
 use Propel\Runtime\ActiveQuery\Criteria;
+use Propel\Runtime\ActiveQuery\ModelCriteria;
 use Spryker\DecimalObject\Decimal;
 use Spryker\Service\UtilText\Model\Url\Url;
 use Spryker\Zed\Gui\Communication\Table\AbstractTable;
@@ -108,7 +110,7 @@ class BundledProductTable extends AbstractTable
     protected $availabilityFacade;
 
     /**
-     * @var int
+     * @var int|null
      */
     protected $idProductConcrete;
 
@@ -212,36 +214,11 @@ class BundledProductTable extends AbstractTable
     /**
      * @param \Spryker\Zed\Gui\Communication\Table\TableConfiguration $config
      *
-     * @return array
+     * @return array<int, array<string, mixed>>
      */
     protected function prepareData(TableConfiguration $config)
     {
-        $query = $this
-            ->productQueryContainer
-            ->queryProduct()
-            ->leftJoinSpyProductBundleRelatedByFkProduct(static::ALIAS_HAS_ANOTHER_BUNDLE)
-            ->joinSpyProductLocalizedAttributes()
-            ->joinStockProduct()
-            ->withColumn(SpyProductLocalizedAttributesTableMap::COL_NAME, static::SPY_PRODUCT_LOCALIZED_ATTRIBUTE_ALIAS_NAME)
-            ->withColumn(sprintf('SUM(%s)', SpyStockProductTableMap::COL_QUANTITY), static::SPY_STOCK_PRODUCT_ALIAS_QUANTITY)
-            ->withColumn(SpyStockProductTableMap::COL_IS_NEVER_OUT_OF_STOCK, static::IS_NEVER_OUT_OF_STOCK)
-            ->where(SpyProductLocalizedAttributesTableMap::COL_FK_LOCALE . ' = ?', $this->localeTransfer->getIdLocale())
-            ->add(
-                static::ALIAS_HAS_ANOTHER_BUNDLE . '.' . static::COL_ID_PRODUCT_BUNDLE,
-                null,
-                Criteria::ISNULL,
-            )
-            ->groupBy(SpyProductTableMap::COL_ID_PRODUCT);
-
-        if ($this->idProductConcrete) {
-            $query->leftJoinSpyProductBundleRelatedByFkBundledProduct(static::ALIAS_IN_THIS_BUNDLE)
-                ->addJoinCondition(
-                    static::ALIAS_IN_THIS_BUNDLE,
-                    static::ALIAS_IN_THIS_BUNDLE . '.' . static::COL_FK_PRODUCT . ' = ?',
-                    $this->idProductConcrete,
-                )
-                ->withColumn(static::ALIAS_IN_THIS_BUNDLE . '.' . static::COL_ID_PRODUCT_BUNDLE, static::VIRTUAL_COL_BUNDLE_ID);
-        }
+        $query = $this->prepareQuery();
 
         /** @var array<\Orm\Zed\Product\Persistence\SpyProduct> $queryResults */
         $queryResults = $this->runQuery($query, $config, true);
@@ -272,6 +249,90 @@ class BundledProductTable extends AbstractTable
         }
 
         return $productAbstractCollection;
+    }
+
+    protected function prepareQuery(): ModelCriteria
+    {
+        $query = $this
+            ->productQueryContainer
+            ->queryProduct()
+            ->leftJoinSpyProductBundleRelatedByFkProduct(static::ALIAS_HAS_ANOTHER_BUNDLE)
+            ->joinSpyProductLocalizedAttributes()
+            ->withColumn(SpyProductLocalizedAttributesTableMap::COL_NAME, static::SPY_PRODUCT_LOCALIZED_ATTRIBUTE_ALIAS_NAME)
+            ->withColumn($this->getStockQuantitySql(), static::SPY_STOCK_PRODUCT_ALIAS_QUANTITY)
+            ->withColumn($this->getIsNeverOutOfStockSql(), static::IS_NEVER_OUT_OF_STOCK)
+            ->where(SpyProductLocalizedAttributesTableMap::COL_FK_LOCALE . ' = ?', $this->localeTransfer->getIdLocale())
+            ->where($this->getHasStockSql())
+            ->add(
+                static::ALIAS_HAS_ANOTHER_BUNDLE . '.' . static::COL_ID_PRODUCT_BUNDLE,
+                null,
+                Criteria::ISNULL,
+            );
+
+        if ($this->idProductConcrete) {
+            $query->withColumn($this->getBundleIdSql(), static::VIRTUAL_COL_BUNDLE_ID);
+        }
+
+        return $query;
+    }
+
+    /**
+     * @return literal-string
+     */
+    protected function getHasStockSql(): string
+    {
+        return '(SELECT 1 FROM ' . SpyStockProductTableMap::TABLE_NAME
+            . ' WHERE ' . SpyStockProductTableMap::COL_FK_PRODUCT . ' = ' . SpyProductTableMap::COL_ID_PRODUCT
+            . ' LIMIT 1) IS NOT NULL';
+    }
+
+    protected function getStockQuantitySql(): string
+    {
+        return sprintf(
+            '(SELECT SUM(%s) FROM %s WHERE %s = %s)',
+            SpyStockProductTableMap::COL_QUANTITY,
+            SpyStockProductTableMap::TABLE_NAME,
+            SpyStockProductTableMap::COL_FK_PRODUCT,
+            SpyProductTableMap::COL_ID_PRODUCT,
+        );
+    }
+
+    protected function getIsNeverOutOfStockSql(): string
+    {
+        return sprintf(
+            'EXISTS (SELECT 1 FROM %s WHERE %s = %s AND %s = TRUE)',
+            SpyStockProductTableMap::TABLE_NAME,
+            SpyStockProductTableMap::COL_FK_PRODUCT,
+            SpyProductTableMap::COL_ID_PRODUCT,
+            SpyStockProductTableMap::COL_IS_NEVER_OUT_OF_STOCK,
+        );
+    }
+
+    protected function getBundleIdSql(): string
+    {
+        return sprintf(
+            '(SELECT MIN(%s) FROM %s WHERE %s = %s AND %s = %d)',
+            SpyProductBundleTableMap::COL_ID_PRODUCT_BUNDLE,
+            SpyProductBundleTableMap::TABLE_NAME,
+            SpyProductBundleTableMap::COL_FK_BUNDLED_PRODUCT,
+            SpyProductTableMap::COL_ID_PRODUCT,
+            SpyProductBundleTableMap::COL_FK_PRODUCT,
+            (int)$this->idProductConcrete,
+        );
+    }
+
+    /**
+     * @param array<mixed> $order
+     */
+    protected function getOrderByColumn(ModelCriteria $query, TableConfiguration $config, array $order)
+    {
+        $orderByColumn = parent::getOrderByColumn($query, $config, $order);
+
+        if ($orderByColumn === SpyStockProductTableMap::COL_IS_NEVER_OUT_OF_STOCK) {
+            return static::IS_NEVER_OUT_OF_STOCK;
+        }
+
+        return $orderByColumn;
     }
 
     /**
